@@ -1707,7 +1707,7 @@ function renderV4(){
   $$(".art").forEach((el,i)=>{const a=T.arts[i]; const s=el.querySelector(".foot span:last-child"); if(a&&a.u&&s){s.outerHTML=`<a class="art-link" href="${a.u}recent-activity/all/" target="_blank" rel="noopener">${esc(T.soon)} →</a>`;}});
   const c=T.collab;
   const card=(m,tag,cls)=>{const ini=m.n.replace(/^(Prof\.|Dra?\.|أ\.د\.|د\.)\s*/,"").split(" ").map(s=>s[0]).slice(0,2).join("");return `<article class="mentor${cls}"><div class="ph"><span>${esc(ini)}</span></div><div><h3>${esc(m.n)}</h3><div class="cred" style="color:var(--gold);font-size:.82rem;font-weight:600">${esc(m.r)}</div></div><p>${esc(m.b)}</p>${tag}</article>`};
-  $("#mentorGrid").innerHTML=card(c,`<span class="sample collab-tag">${esc(c.r)}</span>`," collab")+T.real.map(m=>card(m,`<span class="sample collab-tag">${esc(T["mt.real"])}</span>`," collab")).join("")+T.mentorsSample.slice(0,1).map(m=>card(m,`<div class="social">${SOCIAL_ICONS.map(s=>`<span>${s}</span>`).join("")}</div><span class="sample" style="font-size:.64rem">${esc(T["mt.sample"])}</span>`,"")).join("");
+  $("#mentorGrid").innerHTML=card(c,`<span class="sample collab-tag">${esc(c.r)}</span>`," collab")+T.real.map(m=>card(m,`<span class="sample collab-tag">${esc(T["mt.real"])}</span>`," collab")).join("");
   $$(".member").forEach((el,i)=>{const m=T.team[i]; if(m&&!m.y){const y=el.querySelector(".yrs"); if(y) y.style.display="none";}});
   $$("#logbook .sec-head .sample, #articles .sec-head .sample").forEach(s=>s.style.display="none");
 }
