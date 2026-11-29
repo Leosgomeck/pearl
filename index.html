@@ -1747,7 +1747,7 @@ let lbMode="lib";
 function lbItem(){
   const T=I18N[lang];
   if(lbMode==="tips"){const it=T["tips.items"], x=it[lbIdx], n=String(lbIdx+1).padStart(2,"0");
-    return {src:`img/tips/tip-${n}.jpg`, t:x.t, p:`${T["tips.tip"]} ${n} · ${x.c} · ${x.by.map(b=>b[0]).join(" & ")}`, c:T["tips.credit"], name:`pearl-tip-${n}.jpg`, len:it.length};}
+    return {src:`img/tips/tip-${n}.jpg?v=2`, t:x.t, p:`${T["tips.tip"]} ${n} · ${x.c} · ${x.by.map(b=>b[0]).join(" & ")}`, c:T["tips.credit"], name:`pearl-tip-${n}.jpg`, len:it.length};}
   const i=lbList[lbIdx], x=T["lib.items"][i], n=String(i+1).padStart(2,"0");
   return {src:`img/library/pearl-${n}.jpg`, t:x.t, p:x.p, c:T["lib.credit"]+` · ${x.w}×${x.h}px`, name:`pearl-${n}.jpg`, len:lbList.length};
 }
@@ -1769,7 +1769,7 @@ for(const l in V12) Object.assign(I18N[l],V12[l]);
 function renderV12(){
   const T=I18N[lang];
   $("#tipList").innerHTML=T["tips.items"].map((x,i)=>{const n=String(i+1).padStart(2,"0");return `<article class="tip${i%2?" alt":""}">
-    <button type="button" class="tip-fig" data-i="${i}" aria-label="${esc(T["tips.zoom"])}: ${esc(x.t)}"><img src="img/tips/tip-${n}.jpg" alt="${esc(x.t)}" loading="lazy"><span class="tip-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+    <button type="button" class="tip-fig" data-i="${i}" aria-label="${esc(T["tips.zoom"])}: ${esc(x.t)}"><img src="img/tips/tip-${n}.jpg?v=2" alt="${esc(x.t)}" loading="lazy"><span class="tip-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
     <div class="tip-body"><div class="tip-top"><span class="tip-n">${esc(T["tips.tip"])} <b>${n}</b></span><span class="tip-cat">${esc(x.c)}</span></div>
     <h3>${esc(x.t)}</h3>
     <div class="tip-blk tsci"><span>${esc(T["tips.sci"])}</span><p>${esc(x.s)}</p></div>
