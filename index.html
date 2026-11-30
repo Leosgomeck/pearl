@@ -655,6 +655,14 @@ html[lang="ar"] .member .skills span{letter-spacing:0;font-size:.85rem}
 .pub-btn.gold{background:linear-gradient(135deg,#c9a45c,#ecd3a1);color:#0b1530;border-color:transparent}
 .pub-btn:hover{filter:brightness(1.1)}
 @media (max-width:600px){.pub{grid-template-columns:1fr;gap:10px;padding:20px}}
+
+/* v17: separate photo/poster zoom viewer from the library/tips lightbox */
+.zlb{position:fixed;inset:0;z-index:310;background:rgba(4,8,18,.94);backdrop-filter:blur(6px);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .35s}
+.zlb[hidden]{display:none}
+.zlb.open{opacity:1;pointer-events:auto}
+.zlb.zoomed .lb-stage{place-items:start center}
+.zlb.zoomed .lb-stage img{max-width:none;max-height:none;width:min(1700px,180vw);cursor:zoom-out}
+@media (max-width:700px){.zlb.zoomed .lb-stage img{width:260vw}}
 </style>
 </head>
 <body>
@@ -983,7 +991,7 @@ html[lang="ar"] .member .skills span{letter-spacing:0;font-size:.85rem}
   </div>
 </section>
 </main>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+<div class="zlb" id="zlb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
   <div class="lb-bar"><span class="cap" id="lbCap"></span><button type="button" id="lbZoom"></button><button type="button" id="lbClose" aria-label="Close">✕</button></div>
   <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
 </div>
@@ -2014,7 +2022,7 @@ function setupWipes(){
 const LBI={en:{zoom:"Click to enlarge and read",zin:"Zoom in",zout:"Fit to screen",close:"Close"},es:{zoom:"Clic para ampliar y leer",zin:"Acercar",zout:"Ajustar a pantalla",close:"Cerrar"},ar:{zoom:"انقر للتكبير والقراءة",zin:"تكبير",zout:"ملاءمة الشاشة",close:"إغلاق"}};
 for(const l in LBI) I18N[l].zoom=LBI[l].zoom;
 (function(){
-  const lb=$("#lb"), img=$("#lbImg"), cap=$("#lbCap"), zb=$("#lbZoom"), cb=$("#lbClose"); let last=null;
+  const lb=$("#zlb"), img=$("#lbImg"), cap=$("#lbCap"), zb=$("#lbZoom"), cb=$("#lbClose"); let last=null;
   const setZ=z=>{lb.classList.toggle("zoomed",z); zb.textContent=LBI[lang][z?"zout":"zin"];};
   function open(src,c,from){ last=from; img.src=src; img.alt=c||""; cap.textContent=c||""; cb.setAttribute("aria-label",LBI[lang].close); setZ(false); lb.hidden=false; requestAnimationFrame(()=>lb.classList.add("open")); document.documentElement.style.overflow="hidden"; cb.focus(); }
   function close(){ lb.classList.remove("open"); document.documentElement.style.overflow=""; setTimeout(()=>{lb.hidden=true; img.removeAttribute("src");},350); last&&last.focus&&last.focus(); }
