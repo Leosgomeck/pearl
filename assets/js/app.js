@@ -17,7 +17,8 @@ function openVideo(i){
   if(!vp){document.body.insertAdjacentHTML("beforeend",`<div class="vp" id="vp" role="dialog" aria-modal="true" aria-label="Video"><div class="vp-box"><button type="button" class="vp-x" aria-label="Close">×</button><div class="vp-frame"></div><div class="vp-cap"></div></div></div>`);vp=document.getElementById("vp");
     vp.addEventListener("click",e=>{if(e.target===vp||e.target.closest(".vp-x"))closeVideo();});
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&vp.classList.contains("open"))closeVideo();});}
-  const src=id?`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`:`https://www.youtube-nocookie.com/embed/videoseries?list=${YT_UPLOADS}&autoplay=1&rel=0&modestbranding=1`;
+  const cc=`&cc_load_policy=1&cc_lang_pref=${lang}&hl=${lang}`;
+  const src=id?`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1${cc}`:`https://www.youtube-nocookie.com/embed/videoseries?list=${YT_UPLOADS}&autoplay=1&rel=0&modestbranding=1${cc}`;
   vp.querySelector(".vp-frame").innerHTML=`<iframe src="${src}" title="${esc(l.t||"")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>`;
   vp.querySelector(".vp-cap").textContent=(l.t||"")+(l.by?" · "+l.by:"");
   vp.classList.add("open"); document.documentElement.style.overflow="hidden";
@@ -85,10 +86,10 @@ function renderV12(){
     <button type="button" class="tip-fig" data-i="${i}" aria-label="${esc(T["tips.zoom"])}: ${esc(x.t)}"><img src="${tipSrc(n)}" alt="${esc(x.t)}" loading="lazy"><span class="tip-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
     <div class="tip-body"><div class="tip-top"><span class="tip-n">${esc(T["tips.tip"])} <b>${n}</b></span><span class="tip-cat">${esc(x.c)}</span></div>
     <h3>${esc(x.t)}</h3>
-    <div class="tip-blk tsci"><span>${esc(T["tips.sci"])}</span><p>${esc(x.s)}</p></div>
+    <div class="tip-blk tsci"><span>${esc(T["tips.sci"])}</span><p class="tip-clamp">${esc(x.s)}</p><button type="button" class="tip-more" data-i="${i}">${esc(T["tips.more"]||"Read more")} →</button></div>
     <div class="tip-blk tprac"><span>${esc(T["tips.prac"])}</span><p>${esc(x.p)}</p></div>
     <div class="tip-by">${esc(T["tips.by"])} ${x.by.map(b=>`<a href="${esc(b[1])}" target="_blank" rel="noopener">${esc(b[0])}</a>`).join(" &amp; ")}</div></div></article>`}).join("");
-  $$(".tip-fig").forEach(b=>b.onclick=()=>openLb(+b.dataset.i,"tips"));
+  $$(".tip-fig, .tip-more").forEach(b=>b.onclick=()=>openRd("tips",+b.dataset.i));
 }
 
 function renderV13(){
@@ -103,6 +104,47 @@ function renderV13(){
 function renderV19(){
   const T=I18N[lang];
   $("#tsPhotos").innerHTML=[1,2,3].map((n,i)=>`<button type="button" class="ts-ph ts-ph${n}" data-zoom="img/testimonials/t${n}.jpg" data-cap="${esc(T["ts.ph"][i])}" aria-label="${esc(T.zoom||"")}: ${esc(T["ts.ph"][i])}"><img src="img/testimonials/t${n}-th.jpg" alt="" loading="lazy"><span>${esc(T["ts.ph"][i])}</span></button>`).join("");
+}
+/* v21: reader dialog (image + full text side by side) for tips and posters; lectures audio/CC; publications by year */
+let rdMode="tips", rdIdx=0, rdOpener=null;
+function rdData(){
+  const T=I18N[lang];
+  if(rdMode==="tips"){const it=T["tips.items"], x=it[rdIdx], n=String(rdIdx+1).padStart(2,"0");
+    const full=(x.full||x.s).split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join("");
+    const refs=(x.refs&&x.refs.length)?`<div class="rd-refs"><span>${esc(T["tips.refs"])}</span><ol>${x.refs.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>`:"";
+    return {len:it.length, src:tipSrc(n), alt:x.t, meta:`${T["tips.tip"]} ${n} · ${x.c}`, t:x.t,
+      html:`<div class="rd-blk"><span>${esc(T["tips.sci"])}</span>${full}</div>${refs}<div class="rd-blk rd-key"><span>${esc(T["tips.prac"])}</span><p>${esc(x.p)}</p></div><div class="rd-by">${esc(T["tips.by"])} ${x.by.map(b=>`<a href="${esc(b[1])}" target="_blank" rel="noopener">${esc(b[0])}</a>`).join(" &amp; ")}</div><small>${esc(T["tips.credit"])}</small>`};}
+  const P=T.posters, p=P[rdIdx], X=(T["poster.x"]||[])[rdIdx]||{}, au=p.a.split(" · ")[0];
+  return {len:P.length, src:p.img.replace(".jpg","-full.jpg"), alt:p.t, meta:p.ev, t:p.t,
+    html:`<dl class="rd-dl"><dt>${esc(T["sd.authors"])}</dt><dd>${esc(au)}</dd><dt>${esc(T["sd.ref"])}</dt><dd>${esc(X.r||p.a)}${X.doi?` · <a href="https://doi.org/${esc(X.doi)}" target="_blank" rel="noopener">doi:${esc(X.doi)}</a>`:""}</dd></dl>${X.b?`<div class="rd-blk rd-key"><span>${esc(T["sd.abs"])}</span><p>${esc(X.b)}</p></div>`:""}`};
+}
+function paintRd(){
+  const T=I18N[lang], d=rdData(), rd=$("#rd"), box=rd.querySelector(".rd-img");
+  const im=box.querySelector("img"); im.src=d.src; im.alt=d.alt; box.classList.remove("z"); box.scrollTo(0,0);
+  rd.querySelector(".rd-meta").textContent=d.meta; rd.querySelector("h3").textContent=d.t; rd.querySelector(".rd-body").innerHTML=d.html; rd.querySelector(".rd-txt").scrollTo(0,0);
+  rd.querySelector(".rd-x").setAttribute("aria-label",T["lib.close"]); rd.querySelector(".rd-prev").setAttribute("aria-label",T["lib.prev"]); rd.querySelector(".rd-next").setAttribute("aria-label",T["lib.next"]);
+  box.setAttribute("aria-label",(LBI[lang]||LBI.en).zin);
+}
+function openRd(mode,i){
+  let rd=$("#rd");
+  if(!rd){document.body.insertAdjacentHTML("beforeend",`<div class="rd" id="rd" role="dialog" aria-modal="true" aria-labelledby="rdT" hidden><div class="rd-box"><button type="button" class="rd-img"><img alt=""></button><div class="rd-txt"><div class="rd-top"><span class="rd-meta"></span><span class="rd-ctl"><button type="button" class="rd-prev">&#8249;</button><button type="button" class="rd-next">&#8250;</button><button type="button" class="rd-x">&times;</button></span></div><h3 id="rdT"></h3><div class="rd-body"></div></div></div></div>`); rd=$("#rd");
+    rd.addEventListener("click",e=>{ if(e.target===rd||e.target.closest(".rd-x")) closeRd(); else if(e.target.closest(".rd-prev")) stepRd(-1); else if(e.target.closest(".rd-next")) stepRd(1); else if(e.target.closest(".rd-img")) rd.querySelector(".rd-img").classList.toggle("z"); });
+    document.addEventListener("keydown",e=>{ if(rd.hidden) return; const r=document.documentElement.dir==="rtl"; if(e.key==="Escape") closeRd(); else if(e.key==="ArrowRight") stepRd(r?-1:1); else if(e.key==="ArrowLeft") stepRd(r?1:-1); });}
+  rdOpener=document.activeElement; rdMode=mode; rdIdx=i; paintRd(); rd.hidden=false; requestAnimationFrame(()=>rd.classList.add("open")); document.documentElement.style.overflow="hidden"; rd.querySelector(".rd-x").focus();
+}
+function stepRd(d){const L=rdData().len; rdIdx=(rdIdx+d+L)%L; paintRd();}
+function closeRd(){const rd=$("#rd"); rd.classList.remove("open"); rd.hidden=true; document.documentElement.style.overflow=""; if(rdOpener&&rdOpener.focus) rdOpener.focus();}
+function renderV21(){
+  const T=I18N[lang];
+  // posters open the reader (poster + abstract side by side)
+  $$("#posters .poster").forEach((el,i)=>{ el.querySelectorAll("[data-zoom]").forEach(b=>{b.removeAttribute("data-zoom"); b.onclick=()=>openRd("posters",i);}); const h=el.querySelector(".hint"); if(h) h.textContent=T["sd.view"]+" →"; const t=el.querySelector(".thumb"); if(t) t.setAttribute("aria-label",T["sd.view"]+": "+T.posters[i].t); });
+  // lectures: original audio + subtitles
+  $$(".lec").forEach((el,i)=>{const l=T.lecs[i]; if(!l) return; const m=el.querySelector(".meta"); const au=(l.m||"").split(" · ")[1]||""; m.querySelectorAll(".lec-au").forEach(x=>x.parentNode.removeChild(x));
+    m.insertAdjacentHTML("beforeend",`${au?`<span class="lec-au"><i>${esc(T["lec.audio"])}:</i> ${esc(au)}</span>`:""}<span class="lec-au cc"><b aria-hidden="true">CC</b> ${esc(T["lec.cc"])}</span>`);});
+  const ic=$("#invChips"); if(ic) ic.innerHTML=(T["lec.inv.c"]||[]).map(c=>`<li>${esc(c)}</li>`).join("");
+  // publications: grouped by year, newest first, external link only (no uploads)
+  const ys=[...new Set(PUBS.map(x=>x.y))].sort((a,b)=>b-a);
+  $("#pubList").innerHTML=ys.map(y=>`<li class="pub-yr"><h3 class="pub-yh">${esc(y)}</h3><ol>${PUBS.filter(x=>x.y===y).map(x=>{const u=x.url||(x.doi?`https://doi.org/${x.doi}`:""); return `<li class="pub"><div class="pub-b"><h3>${esc(x.t)}</h3><p class="pub-a">${esc(x.a)}</p><p class="pub-c"><i>${esc(x.j)}</i> ${esc(x.v)}, ${esc(x.y)}.${u?` <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`:""}</p>${u?`<div class="pub-act"><a class="pub-btn gold" href="${esc(u)}" target="_blank" rel="noopener">${esc(T["pb.doi"])} ↗</a></div>`:""}</div></li>`}).join("")}</ol></li>`).join("");
 }
 let lang="en", tabIdx=0, filter="all", interestPref="";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -168,6 +210,7 @@ function render(){
   renderV12();
   renderV13();
   renderV19();
+  renderV21();
   buildSelects();
   bindInterestLinks();
   if($("#form .done")) showDone();

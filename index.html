@@ -202,12 +202,14 @@
       <p data-i18n="lec.p"></p>
     </div>
     <div class="lec-list" id="lecList"></div>
-    <div class="lec-foot">
-      <p style="color:var(--mist);max-width:60ch" data-i18n="lec.foot"></p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px">
-        <a class="btn btn-ghost" href="https://www.youtube.com/@realmarcionunes" target="_blank" rel="noopener"><span data-i18n="lec.yt"></span><span class="arr">→</span></a>
-        <a class="btn btn-gold" href="#contact" data-interest="lecture"><span data-i18n="lec.invite"></span><span class="arr">→</span></a>
+    <div class="lec-invite">
+      <div class="inv-txt">
+        <span class="eyebrow" data-i18n="lec.inv.eb"></span>
+        <h3 data-i18n="lec.invite"></h3>
+        <p data-i18n="lec.foot"></p>
+        <ul class="inv-chips" id="invChips"></ul>
       </div>
+      <a class="btn btn-gold" href="#contact" data-interest="lecture"><span data-i18n="lec.invite"></span><span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -403,6 +405,7 @@
 
 <script src="assets/js/content.js"></script>
 <script src="assets/js/content-hi.js"></script>
+<script src="assets/js/content-v21.js"></script>
 <script src="assets/js/app.js"></script>
 
 </body>

@@ -14,6 +14,7 @@ Live at <https://leosgomeck.github.io/pearl/> (GitHub Pages, branch `main`, root
 | `index.html` | Page markup: head/meta (SEO, Open Graph, Content-Security-Policy), menu, every section in the client's order, dialogs, footer |
 | `assets/css/pearl.css` | All styles. Design tokens in `:root`; later blocks marked `/* vN: ... */` override earlier ones |
 | `assets/js/content.js` | All text and data in the three languages (`I18N` plus layered `V2 … V19` additions), publications, country codes |
+| `assets/js/content-v21.js` | Client feedback of 2026-12-02 in all four languages: tip labels, poster references and abstracts (`poster.x`), lecture audio/subtitle labels, invite block, "External Consultants" |
 | `assets/js/content-hi.js` | Hindi (`hi`): a full copy of every text, loaded after `content.js` |
 | `assets/js/app.js` | Behaviour: rendering, language switch, menu, lightboxes, video player, form validation, animations |
 | `assets/fonts/` | Self-hosted woff2 fonts (Cormorant Garamond, Manrope, Amiri, IBM Plex Sans Arabic, Noto Sans/Serif Devanagari; SIL OFL) and `fonts.css` |
@@ -36,4 +37,5 @@ Push to `main`; GitHub Pages redeploys in 1–2 minutes.
 
 - The contact form validates and shows a confirmation, but **does not send the message anywhere yet**. A destination (e-mail service or form endpoint) must be chosen.
 - Lecture videos: the individual YouTube IDs in `LEC_IDS` are still empty, so every lecture opens the channel's uploads playlist.
+- Tips: the full text of "The science" opens in the reader beside the image. Add the complete post text as `full` (paragraphs separated by a blank line) and the references as `refs` on each item of `tips.items`.
 - Testimonial text is a placeholder (`V19`: `ts.q`, `ts.who`, `ts.role`).
