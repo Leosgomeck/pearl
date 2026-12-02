@@ -194,7 +194,7 @@ function buildSelects(){
   const keep=id=>$(id).value;
   const d=keep("#f-dial"), c=keep("#f-country"), it=keep("#f-interest")||interestPref;
   $("#f-dial").innerHTML=`<option value="">${esc(T["f.choose"])}</option>`+codes.map(k=>`<option value="${k}">${esc(names.of(k)||k)} (+${DIAL[k]})</option>`).join("");
-  $("#f-country").innerHTML=`<option value="">${esc(T["f.choose"])}</option>`+codes.map(k=>`<option value="${k}">${esc(names.of(k)||k)}</option>`).join("")+`<option value="OTHER">${lang==="ar"?"أخرى":lang==="es"?"Otro":"Other"}</option>`;
+  $("#f-country").innerHTML=`<option value="">${esc(T["f.choose"])}</option>`+codes.map(k=>`<option value="${k}">${esc(names.of(k)||k)}</option>`).join("")+`<option value="OTHER">${lang==="ar"?"أخرى":lang==="es"?"Otro":lang==="hi"?"अन्य":"Other"}</option>`;
   $("#f-interest").innerHTML=`<option value="">${esc(T["f.choose"])}</option>`+INTEREST_KEYS.map(k=>`<option value="${k}">${esc(T.interests[k])}</option>`).join("");
   $("#f-dial").value=d; $("#f-country").value=c; $("#f-interest").value=it;
 }
@@ -229,7 +229,7 @@ $("#f-phone").addEventListener("input",e=>e.target.value=e.target.value.replace(
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>{
   if(b.dataset.lang===lang) return;
   document.body.classList.add("switching");
-  setTimeout(()=>{lang=b.dataset.lang; try{localStorage.setItem("pearl-lang",lang);}catch(e){} render(); document.body.classList.remove("switching");},300);
+  setTimeout(()=>{lang=b.dataset.lang; try{localStorage.setItem("pearl-lang",lang);}catch(e){} try{const u=new URL(location.href); if(u.searchParams.has("lang")){u.searchParams.set("lang",lang); history.replaceState(null,"",u);}}catch(e){} render(); document.body.classList.remove("switching");},300);
 }));
 
 /* nav */
@@ -344,6 +344,7 @@ function setupWipes(){
   addEventListener("keydown",e=>{ if(e.key==="Escape"&&!lb.hidden) close(); });
 })();
 try{ const s=localStorage.getItem("pearl-lang"); if(s&&I18N[s]) lang=s; }catch(e){}
+try{ const q=new URLSearchParams(location.search).get("lang"); if(q&&I18N[q]) lang=q; }catch(e){}
 render();
 setupReveal();
 setupWipes();

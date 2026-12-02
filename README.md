@@ -3,7 +3,7 @@
 Landing page for **PEARL – Professional Equine Advisory for Results & Learning**.
 Live at <https://leosgomeck.github.io/pearl/> (GitHub Pages, branch `main`, root folder).
 
-- Single static page in English, Arabic (right-to-left) and Spanish. No build step, no server, no dependencies.
+- Single static page in English, Arabic (right-to-left), Spanish and Hindi. A language can be opened directly with `?lang=en|ar|es|hi`. No build step, no server, no dependencies.
 - Plain HTML + CSS + JavaScript (ES2020). Fonts are self-hosted, so the page makes no third-party requests until a visitor opens a lecture video (YouTube, privacy-enhanced mode).
 - Full design and maintenance reference: `docs/PEARL-SDD.pdf`.
 
@@ -14,15 +14,16 @@ Live at <https://leosgomeck.github.io/pearl/> (GitHub Pages, branch `main`, root
 | `index.html` | Page markup: head/meta (SEO, Open Graph, Content-Security-Policy), menu, every section in the client's order, dialogs, footer |
 | `assets/css/pearl.css` | All styles. Design tokens in `:root`; later blocks marked `/* vN: ... */` override earlier ones |
 | `assets/js/content.js` | All text and data in the three languages (`I18N` plus layered `V2 … V19` additions), publications, country codes |
+| `assets/js/content-hi.js` | Hindi (`hi`): a full copy of every text, loaded after `content.js` |
 | `assets/js/app.js` | Behaviour: rendering, language switch, menu, lightboxes, video player, form validation, animations |
-| `assets/fonts/` | Self-hosted woff2 fonts (Cormorant Garamond, Manrope, Amiri, IBM Plex Sans Arabic; SIL OFL) and `fonts.css` |
+| `assets/fonts/` | Self-hosted woff2 fonts (Cormorant Garamond, Manrope, Amiri, IBM Plex Sans Arabic, Noto Sans/Serif Devanagari; SIL OFL) and `fonts.css` |
 | `img/` | Photos, posters, logo files, library, tips and testimonials images |
 | `robots.txt`, `sitemap.xml` | Search-engine hints |
 | `.nojekyll` | Tells GitHub Pages to serve files as they are |
 
 ## Editing
 
-- **Text**: change it in `assets/js/content.js`, in all three languages (`en`, `es`, `ar`). Text set with `data-i18n-html` is inserted as HTML, so only put trusted text there.
+- **Text**: change it in `assets/js/content.js`, in all four languages (`en`, `es`, `ar` in `content.js`, `hi` in `content-hi.js`). Text set with `data-i18n-html` is inserted as HTML, so only put trusted text there.
 - **Images**: add them under `img/` and reference them from `content.js`. If you replace an image under the same name, bump its version (`TIP_VER` for tips) so browsers fetch the new copy.
 - **Section order**: follows the client document; keep it (menu, footer links and sections must match).
 - **New external service** (form backend, analytics, maps): add its host to the `Content-Security-Policy` meta tag in `index.html`, or the browser will block it.

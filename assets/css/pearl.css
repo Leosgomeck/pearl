@@ -672,3 +672,16 @@ html[lang="ar"] .ts-quote blockquote p{font-style:normal}
 .skip{position:fixed;top:8px;inset-inline-start:8px;z-index:200;padding:10px 16px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:600;text-decoration:none;transform:translateY(-160%);transition:transform .2s var(--ease)}
 .skip:focus-visible{transform:none}
 .noscript{margin:0;padding:24px;text-align:center;background:var(--navy);color:var(--text)}
+
+/* v20: Hindi (Devanagari). Latin glyphs keep the brand fonts; Devanagari falls through to Noto. */
+html[lang="hi"]{
+  --f-display:"Cormorant Garamond","Noto Serif Devanagari",Georgia,serif;
+  --f-body:"Manrope","Noto Sans Devanagari","Segoe UI",system-ui,sans-serif;
+}
+.lang button[data-lang="hi"]{font-family:"Noto Sans Devanagari","Manrope",sans-serif;letter-spacing:0}
+html[lang="hi"] body *{letter-spacing:0!important}
+html[lang="hi"] em,html[lang="hi"] i,html[lang="hi"] blockquote p,html[lang="hi"] .marquee-track{font-style:normal!important}
+html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] h4{line-height:1.35}
+html[lang="hi"] .sec-head h2{font-size:clamp(1.9rem,1.5rem + 1.9vw,3.1rem)}
+html[lang="hi"] .eyebrow{font-size:.9rem}
+html[lang="hi"] .stat .n.word{font-family:"Noto Serif Devanagari",serif}
