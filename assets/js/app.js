@@ -144,7 +144,8 @@ function renderV21(){
   const ic=$("#invChips"); if(ic) ic.innerHTML=(T["lec.inv.c"]||[]).map(c=>`<li>${esc(c)}</li>`).join("");
   // publications: grouped by year, newest first, external link only (no uploads)
   const ys=[...new Set(PUBS.map(x=>x.y))].sort((a,b)=>b-a);
-  $("#pubList").innerHTML=ys.map(y=>`<li class="pub-yr"><h3 class="pub-yh">${esc(y)}</h3><ol>${PUBS.filter(x=>x.y===y).map(x=>{const u=x.url||(x.doi?`https://doi.org/${x.doi}`:""); return `<li class="pub"><div class="pub-b"><h3>${esc(x.t)}</h3><p class="pub-a">${esc(x.a)}</p><p class="pub-c"><i>${esc(x.j)}</i> ${esc(x.v)}, ${esc(x.y)}.${u?` <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`:""}</p>${u?`<div class="pub-act"><a class="pub-btn gold" href="${esc(u)}" target="_blank" rel="noopener">${esc(T["pb.doi"])} ↗</a></div>`:""}</div></li>`}).join("")}</ol></li>`).join("");
+  $("#pubList").innerHTML=ys.map(y=>`<li class="pub-yr"><h3 class="pub-yh">${esc(y)}</h3><ol>${PUBS.filter(x=>x.y===y).map(x=>{const u=x.url||(x.doi?`https://doi.org/${x.doi}`:""); const cite=x.r?(()=>{const k=x.r.lastIndexOf(u); return k<0?esc(x.r):`${esc(x.r.slice(0,k))}<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>${esc(x.r.slice(k+u.length))}`;})():`<i>${esc(x.j)}</i> ${esc(x.v)}, ${esc(x.y)}.${u?` <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`:""}`;
+    return `<li class="pub"><div class="pub-b"><h3>${esc(x.t)}</h3>${x.a?`<p class="pub-a">${esc(x.a)}</p>`:""}<p class="pub-c">${cite}</p>${u?`<div class="pub-act"><a class="pub-btn gold" href="${esc(u)}" target="_blank" rel="noopener">${esc(T["pb.doi"])} ↗</a></div>`:""}</div></li>`}).join("")}</ol></li>`).join("");
 }
 let lang="en", tabIdx=0, filter="all", interestPref="";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];

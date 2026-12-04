@@ -16,6 +16,7 @@ Live at <https://leosgomeck.github.io/pearl/> (GitHub Pages, branch `main`, root
 | `assets/js/content.js` | All text and data in the three languages (`I18N` plus layered `V2 … V19` additions), publications, country codes |
 | `assets/js/content-v21.js` | Client feedback of 2026-12-02 in all four languages: tip labels, poster references and abstracts (`poster.x`), lecture audio/subtitle labels, invite block, "External Consultants" |
 | `assets/js/content-v22.js` | Dr. Maria Luiza Munhoz tips 09–12 (from her LinkedIn posts) appended to `tips.items` in all four languages; `full` keeps her original English post |
+| `assets/js/content-v23.js` | Scientific Publications: the client's final list of 10 references, pasted verbatim (`r`) with their link (`url`); replaces `PUBS` |
 | `assets/js/content-hi.js` | Hindi (`hi`): a full copy of every text, loaded after `content.js` |
 | `assets/js/app.js` | Behaviour: rendering, language switch, menu, lightboxes, video player, form validation, animations |
 | `assets/fonts/` | Self-hosted woff2 fonts (Cormorant Garamond, Manrope, Amiri, IBM Plex Sans Arabic, Noto Sans/Serif Devanagari; SIL OFL) and `fonts.css` |
