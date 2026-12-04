@@ -116,7 +116,7 @@ function rdData(){
       html:`<div class="rd-blk"><span>${esc(T["tips.sci"])}</span>${full}</div>${refs}<div class="rd-blk rd-key"><span>${esc(T["tips.prac"])}</span><p>${esc(x.p)}</p></div><div class="rd-by">${esc(T["tips.by"])} ${x.by.map(b=>`<a href="${esc(b[1])}" target="_blank" rel="noopener">${esc(b[0])}</a>`).join(" &amp; ")}</div><small>${esc(T["tips.credit"])}</small>`};}
   const P=T.posters, p=P[rdIdx], X=(T["poster.x"]||[])[rdIdx]||{}, au=p.a.split(" · ")[0];
   return {len:P.length, src:p.img.replace(".jpg","-full.jpg"), alt:p.t, meta:p.ev, t:p.t,
-    html:`<dl class="rd-dl"><dt>${esc(T["sd.authors"])}</dt><dd>${esc(au)}</dd><dt>${esc(T["sd.ref"])}</dt><dd>${esc(X.r||p.a)}${X.doi?` · <a href="https://doi.org/${esc(X.doi)}" target="_blank" rel="noopener">doi:${esc(X.doi)}</a>`:""}</dd></dl>${X.b?`<div class="rd-blk rd-key"><span>${esc(T["sd.abs"])}</span><p>${esc(X.b)}</p></div>`:""}`};
+    html:`<dl class="rd-dl"><dt>${esc(T["sd.ref"])}</dt><dd dir="ltr">${esc(`${au}. ${I18N.en.posters[rdIdx].t}. ${((I18N.en["poster.x"]||[])[rdIdx]||X).r||p.a}.`)}${X.doi?` <a href="https://doi.org/${esc(X.doi)}" target="_blank" rel="noopener">doi:${esc(X.doi)}</a>`:(X.rg||RG_PROFILE)?` <a href="${esc(X.rg||RG_PROFILE)}" target="_blank" rel="noopener">ResearchGate ↗</a>`:""}</dd></dl>${X.b?`<div class="rd-blk rd-key"><span>${esc(T["sd.abs"])}</span><p>${esc(X.b)}</p></div>`:""}`};
 }
 function paintRd(){
   const T=I18N[lang], d=rdData(), rd=$("#rd"), box=rd.querySelector(".rd-img");
