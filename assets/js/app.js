@@ -88,7 +88,7 @@ function renderV12(){
     <h3>${esc(x.t)}</h3>
     <div class="tip-blk tsci"><span>${esc(T["tips.sci"])}</span><p class="tip-clamp">${esc(x.s)}</p><button type="button" class="tip-more" data-i="${i}">${esc(T["tips.more"]||"Read more")} →</button></div>
     <div class="tip-blk tprac"><span>${esc(T["tips.prac"])}</span><p>${esc(x.p)}</p></div>
-    <div class="tip-by">${esc(T["tips.by"])} ${x.by.map(b=>`<a href="${esc(b[1])}" target="_blank" rel="noopener">${esc(b[0])}</a>`).join(" &amp; ")}</div></div></article>`}).join("");
+    <div class="tip-by">${esc(T["tips.by"])} ${x.by.map(b=>/^https?:/.test(b[1])?`<a href="${esc(b[1])}" target="_blank" rel="noopener">${esc(b[0])}</a>`:esc(b[0])).join(" &amp; ")}</div></div></article>`}).join("");
   $$(".tip-fig, .tip-more").forEach(b=>b.onclick=()=>openRd("tips",+b.dataset.i));
 }
 
@@ -113,7 +113,7 @@ function rdData(){
     const full=(x.full||x.s).split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join("");
     const refs=(x.refs&&x.refs.length)?`<div class="rd-refs"><span>${esc(T["tips.refs"])}</span><ol>${x.refs.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>`:"";
     return {len:it.length, src:tipSrc(n), alt:x.t, meta:`${T["tips.tip"]} ${n} · ${x.c}`, t:x.t,
-      html:`<div class="rd-blk"><span>${esc(T["tips.sci"])}</span>${full}</div>${refs}<div class="rd-blk rd-key"><span>${esc(T["tips.prac"])}</span><p>${esc(x.p)}</p></div><div class="rd-by">${esc(T["tips.by"])} ${x.by.map(b=>`<a href="${esc(b[1])}" target="_blank" rel="noopener">${esc(b[0])}</a>`).join(" &amp; ")}</div><small>${esc(T["tips.credit"])}</small>`};}
+      html:`<div class="rd-blk"><span>${esc(T["tips.sci"])}</span>${full}</div>${refs}<div class="rd-blk rd-key"><span>${esc(T["tips.prac"])}</span><p>${esc(x.p)}</p></div><div class="rd-by">${esc(T["tips.by"])} ${x.by.map(b=>/^https?:/.test(b[1])?`<a href="${esc(b[1])}" target="_blank" rel="noopener">${esc(b[0])}</a>`:esc(b[0])).join(" &amp; ")}</div><small>${esc(T["tips.credit"])}</small>`};}
   const P=T.posters, p=P[rdIdx], X=(T["poster.x"]||[])[rdIdx]||{}, au=p.a.split(" · ")[0];
   if(X.ref){ const L=[X.doi_url?`<a class="pub-btn gold" href="${esc(X.doi_url)}" target="_blank" rel="noopener">DOI ↗</a>`:"", X.rg?`<a class="pub-btn" href="${esc(X.rg)}" target="_blank" rel="noopener">ResearchGate ↗</a>`:""].join("");
     return {len:P.length, src:p.img.replace(".jpg","-full.jpg"), alt:p.t, meta:p.ev, t:p.t,
