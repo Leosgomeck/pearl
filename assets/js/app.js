@@ -110,8 +110,8 @@ let rdMode="tips", rdIdx=0, rdOpener=null;
 function rdData(){
   const T=I18N[lang];
   if(rdMode==="tips"){const it=T["tips.items"], x=it[rdIdx], n=String(rdIdx+1).padStart(2,"0");
-    const full=(x.full||x.s).split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join("");
-    const refs=(x.refs&&x.refs.length)?`<div class="rd-refs"><span>${esc(T["tips.refs"])}</span><ol>${x.refs.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>`:"";
+    const full=(x.full||x.s).split(/\n\s*\n/).map(p=>`<p${x.full?' dir="ltr" lang="en"':""}>${esc(p)}</p>`).join("");
+    const refs=(x.refs&&x.refs.length)?`<div class="rd-refs"><span>${esc(T["tips.refs"])}</span><ol dir="ltr" lang="en">${x.refs.map(r=>`<li>${esc(r)}</li>`).join("")}</ol></div>`:"";
     return {len:it.length, src:tipSrc(n), alt:x.t, meta:`${T["tips.tip"]} ${n} · ${x.c}`, t:x.t,
       html:`<div class="rd-blk"><span>${esc(T["tips.sci"])}</span>${full}</div>${refs}<div class="rd-blk rd-key"><span>${esc(T["tips.prac"])}</span><p>${esc(x.p)}</p></div><div class="rd-by">${esc(T["tips.by"])} ${x.by.map(b=>/^https?:/.test(b[1])?`<a href="${esc(b[1])}" target="_blank" rel="noopener">${esc(b[0])}</a>`:esc(b[0])).join(" &amp; ")}</div><small>${esc(T["tips.credit"])}</small>`};}
   const P=T.posters, p=P[rdIdx], X=(T["poster.x"]||[])[rdIdx]||{}, au=p.a.split(" · ")[0];

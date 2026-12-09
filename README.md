@@ -44,3 +44,4 @@ Push to `main`; GitHub Pages redeploys in 1–2 minutes.
 - Lecture videos: the individual YouTube IDs in `LEC_IDS` are still empty, so every lecture opens the channel's uploads playlist.
 - Tips: the full text of "The science" opens in the reader beside the image. Add the complete post text as `full` (paragraphs separated by a blank line) and the references as `refs` on each item of `tips.items`.
 - Testimonial text is a placeholder (`V19`: `ts.q`, `ts.who`, `ts.role`).
+| v27 | content-v27.js | Tips 01-08: full original LinkedIn post + references; tip 13 final text; tip 14 added (2026-12-09) |
