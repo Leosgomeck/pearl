@@ -48,10 +48,10 @@ function renderV3(){
 let libF="all", lbIdx=0, lbList=[];
 function renderV11(){
   const T=I18N[lang], it=T["lib.items"];
-  $("#libFilter").innerHTML=["all","f","l"].map(k=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===libF}">${esc(T["lib."+k])}</button>`).join("");
+  $("#libFilter").innerHTML=["all","f","l","e"].filter(k=>k==="all"||it.some(x=>x.k===k)).map(k=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===libF}">${esc(T["lib."+k])}</button>`).join("");
   $$("#libFilter button").forEach(b=>b.onclick=()=>{libF=b.dataset.k;renderV11();});
   lbList=it.map((x,i)=>i).filter(i=>libF==="all"||it[i].k===libF);
-  $("#libGrid").innerHTML=lbList.map((i,j)=>{const x=it[i],n=String(i+1).padStart(2,"0");return `<figure class="lib-item${x.h>x.w?" tall":""}" data-j="${j}" tabindex="0" role="button" aria-label="${esc(x.t)}"><img src="img/library/pearl-${n}-th.jpg" alt="${esc(x.t)}" loading="lazy" width="${x.w}" height="${x.h}"><figcaption><span class="lib-k">${esc(T["lib."+x.k])}</span><b>${esc(x.t)}</b></figcaption></figure>`}).join("");
+  $("#libGrid").innerHTML=lbList.map((i,j)=>{const x=it[i],n=String(i+1).padStart(2,"0");return `<figure class="lib-item${x.h>x.w?" tall":""}" data-j="${j}" tabindex="0" role="button" aria-label="${esc(x.t)}"><img src="img/library/pearl-${n}-th.jpg?v=3" alt="${esc(x.t)}" loading="lazy" width="${x.w}" height="${x.h}"><figcaption><span class="lib-k">${esc(T["lib."+x.k])}</span><b>${esc(x.t)}</b></figcaption></figure>`}).join("");
   $$(".lib-item").forEach(el=>{const o=()=>openLb(+el.dataset.j); el.onclick=o; el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();o();}};});
   const lb=$("#lb"); lb.querySelector(".lb-x").setAttribute("aria-label",T["lib.close"]); lb.querySelector(".lb-prev").setAttribute("aria-label",T["lib.prev"]); lb.querySelector(".lb-next").setAttribute("aria-label",T["lib.next"]);
   if(lb.classList.contains("open")) paintLb();
@@ -64,7 +64,7 @@ function lbItem(){
   if(lbMode==="tips"){const it=T["tips.items"], x=it[lbIdx], n=String(lbIdx+1).padStart(2,"0");
     return {src:tipSrc(n), t:x.t, p:`${T["tips.tip"]} ${n} · ${x.c} · ${x.by.map(b=>b[0]).join(" & ")}`, c:T["tips.credit"], name:`pearl-tip-${n}.jpg`, len:it.length};}
   const i=lbList[lbIdx], x=T["lib.items"][i], n=String(i+1).padStart(2,"0");
-  return {src:`img/library/pearl-${n}.jpg`, t:x.t, p:x.p, c:T["lib.credit"]+` · ${x.w}×${x.h}px`, name:`pearl-${n}.jpg`, len:lbList.length};
+  return {src:`img/library/pearl-${n}.jpg?v=3`, t:x.t, p:x.p, c:T["lib.credit"]+` · ${x.w}×${x.h}px`, name:`pearl-${n}.jpg`, len:lbList.length};
 }
 function paintLb(){
   const T=I18N[lang], x=lbItem(), lb=$("#lb");
