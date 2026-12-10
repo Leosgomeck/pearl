@@ -48,3 +48,4 @@ Push to `main`; GitHub Pages redeploys in 1–2 minutes.
 | v28 | content-v28.js | Gallery replaced by 9 team photos (img/gallery), captions from Dr. Marcio (2026-12-10) |
 | v29 | content-v29.js | Image Library replaced by the 9 team photos (img/library/pearl-01..09), new Events filter (2026-12-10) |
 | v30 | content-v30.js | Lectures: 18 videos from the client doc "Pearl Videos update" (YouTube IDs in LEC_IDS, in-page player), 4 languages (2026-12-10); v30b: discreet developer credit in the footer |
+| v31 | content-v31.js | Munhoz title per language: Dr. (EN/AR/HI), Dra. (ES) (2026-12-10) |
