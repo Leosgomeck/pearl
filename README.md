@@ -47,3 +47,4 @@ Push to `main`; GitHub Pages redeploys in 1–2 minutes.
 | v27 | content-v27.js | Tips 01-08: full original LinkedIn post + references; tip 13 final text; tip 14 added (2026-12-09) |
 | v28 | content-v28.js | Gallery replaced by 9 team photos (img/gallery), captions from Dr. Marcio (2026-12-10) |
 | v29 | content-v29.js | Image Library replaced by the 9 team photos (img/library/pearl-01..09), new Events filter (2026-12-10) |
+| v30 | content-v30.js | Lectures: 18 videos from the client doc "Pearl Videos update" (YouTube IDs in LEC_IDS, in-page player), 4 languages (2026-12-10) |
