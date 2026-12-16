@@ -103,7 +103,8 @@ function renderV13(){
 }
 function renderV19(){
   const T=I18N[lang];
-  $("#tsPhotos").innerHTML=[1,2,3].map((n,i)=>`<button type="button" class="ts-ph ts-ph${n}" data-zoom="img/testimonials/t${n}.jpg" data-cap="${esc(T["ts.ph"][i])}" aria-label="${esc(T.zoom||"")}: ${esc(T["ts.ph"][i])}"><img src="img/testimonials/t${n}-th.jpg" alt="" loading="lazy"><span>${esc(T["ts.ph"][i])}</span></button>`).join("");
+  $("#tsCards").innerHTML=(T["ts.items"]||[]).map(x=>`<figure class="ts-quote"><span class="ts-mark" aria-hidden="true">&ldquo;</span><blockquote dir="ltr" lang="en">${x.q.map(p=>`<p>${esc(p)}</p>`).join("")}</blockquote><figcaption><b><bdi>${esc(x.who)}</bdi></b><span>${esc(T["ts.nat"])}: ${esc(x.nat)}</span><span>${esc(T["ts.work"])}: ${esc(x.work)}</span></figcaption></figure>`).join("");
+  $("#tsPhotos").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" class="ts-ph" data-zoom="img/testimonials/p${n}.jpg" data-cap="${esc(T["ts.phcap"])}" aria-label="${esc(T.zoom||"")}: ${esc(T["ts.phcap"])} ${n}"><img src="img/testimonials/p${n}-th.jpg" alt="" loading="lazy" width="640" height="640"></button>`).join("");
 }
 /* v21: reader dialog (image + full text side by side) for tips and posters; lectures audio/CC; publications by year */
 let rdMode="tips", rdIdx=0, rdOpener=null;
