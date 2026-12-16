@@ -50,3 +50,4 @@ Push to `main`; GitHub Pages redeploys in 1–2 minutes.
 | v30 | content-v30.js | Lectures: 18 videos from the client doc "Pearl Videos update" (YouTube IDs in LEC_IDS, in-page player), 4 languages (2026-12-10); v30b: discreet developer credit in the footer |
 | v31 | content-v31.js | Munhoz title per language: Dr. (EN/AR/HI), Dra. (ES) (2026-12-10) |
 | v32 | content-v32.js | Testimonials: 3 client quotes (verbatim English) + 9 training photos img/testimonials/p1..p9 (2026-12-16) |
+| v33 | content-v33.js | Arabic review fixes: singular address, names in Arabic script, Albaydaa/OPU unified, minute plurals, tips 10–11 (2026-12-16) |
