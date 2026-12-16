@@ -50,10 +50,10 @@ function renderV11(){
   const T=I18N[lang], it=T["lib.items"];
   lbList=it.map((x,i)=>i);
   const n3=i=>String(i+1).padStart(3,"0");
-  $("#libOpen").innerHTML=`<span class="lib-mosaic" aria-hidden="true">${[0,1,12,26,50,52].filter(i=>i<it.length).map(i=>`<img src="img/lib/lib-${n3(i)}-th.jpg" alt="" loading="lazy" width="480" height="480">`).join("")}</span><span class="lib-open-txt"><b>${esc(T["lib.open"])}</b><small>${esc(T["lib.count"])} · ${esc(T["lib.hint"])}</small></span><span class="lib-open-arr" aria-hidden="true">&rarr;</span>`;
+  $("#libOpen").innerHTML=`<span class="lib-mosaic" aria-hidden="true">${[0,1,12,26,50,52].filter(i=>i<it.length).map(i=>`<img src="img/lib/lib-${n3(i)}-th.jpg?v=2" alt="" loading="lazy" width="480" height="480">`).join("")}</span><span class="lib-open-txt"><b>${esc(T["lib.open"])}</b><small>${esc(T["lib.count"])} · ${esc(T["lib.hint"])}</small></span><span class="lib-open-arr" aria-hidden="true">&rarr;</span>`;
   $("#libxTitle").innerHTML=T["lib.title"]; $("#libxCount").textContent=T["lib.count"];
   $("#libx .libx-x").setAttribute("aria-label",T["lib.close"]);
-  $("#libGrid").innerHTML=lbList.map((i,j)=>{const x=it[i];return `<figure class="lib-item" data-j="${j}" tabindex="0" role="button" aria-label="${esc(x.t)}"><img src="img/lib/lib-${n3(i)}-th.jpg" alt="${esc(x.t)}" loading="lazy" width="480" height="480"><figcaption><span class="lib-n">${n3(i)}</span><b>${esc(x.t)}</b></figcaption></figure>`}).join("");
+  $("#libGrid").innerHTML=lbList.map((i,j)=>{const x=it[i];return `<figure class="lib-item" data-j="${j}" tabindex="0" role="button" aria-label="${esc(x.t)}"><img src="img/lib/lib-${n3(i)}-th.jpg?v=2" alt="${esc(x.t)}" loading="lazy" width="${x.w}" height="${x.h}"><figcaption><span class="lib-n">${n3(i)}</span><b>${esc(x.t)}</b></figcaption></figure>`}).join("");
   $$(".lib-item").forEach(el=>{const o=()=>openLb(+el.dataset.j); el.onclick=o; el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();o();}};});
   const lb=$("#lb"); lb.querySelector(".lb-x").setAttribute("aria-label",T["lib.close"]); lb.querySelector(".lb-prev").setAttribute("aria-label",T["lib.prev"]); lb.querySelector(".lb-next").setAttribute("aria-label",T["lib.next"]);
   if(lb.classList.contains("open")) paintLb();

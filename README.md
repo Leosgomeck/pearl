@@ -53,3 +53,4 @@ Push to `main`; GitHub Pages redeploys in 1–2 minutes.
 | v33 | content-v33.js | Arabic review fixes: singular address, names in Arabic script, Albaydaa/OPU unified, minute plurals, tips 10–11 (2026-12-16) |
 | v34 | content-v32.js TS_PH, app.js, pearl.css v34 | Testimonials: each quote card has its own box of 3 photos (Rayan 6,2,8 · Ahmed 4,5,9 · Taha 3,1,7) (2026-12-16) |
 | v35 | content-v35.js, img/lib/, app.js, pearl.css v35 | Image Library: 71 client photos (Drive "Library Márcio") in a separate gallery opened from a card; old 9 library photos removed (2026-12-16) |
+| v36 | pearl.css v36 | Layout review: 1-column consultant/mentor cards on phones, centered on desktop; whole photos (no crop) in Logbook, team gallery and Image Library; stats aligned; long titles wrap; decorative horse no longer over text (2026-12-16) |
