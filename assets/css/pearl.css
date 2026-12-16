@@ -776,3 +776,32 @@ html[lang="ar"] .ts-cards .ts-quote blockquote p{font-style:italic}
 .ts-col{display:grid;grid-template-rows:1fr auto;gap:12px;min-width:0}
 .ts-box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px;border:1px solid rgba(201,169,97,.28);border-radius:16px;background:rgba(255,255,255,.03)}
 .ts-box .ts-ph{aspect-ratio:1/1;border-radius:10px}
+
+/* v35: Image Library opens in a separate gallery (#libx); the page only shows a card */
+.lib-open{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(16px,3vw,36px);width:100%;padding:clamp(14px,2vw,22px);border:1px solid rgba(201,169,97,.35);border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.015));color:inherit;font:inherit;text-align:start;cursor:pointer;transition:border-color .4s,transform .4s var(--ease),background .4s}
+.lib-open:hover{border-color:var(--gold);transform:translateY(-2px);background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}
+.lib-open:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.lib-mosaic{display:grid;grid-template-columns:repeat(3,clamp(64px,8vw,104px));grid-auto-rows:clamp(64px,8vw,104px);gap:6px}
+.lib-mosaic img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.lib-open-txt{display:grid;gap:8px}
+.lib-open-txt b{font-family:var(--serif,inherit);font-weight:500;font-size:clamp(1.4rem,1.1rem + 1.2vw,2.1rem);color:#fff;line-height:1.15}
+.lib-open-txt small{font-size:.92rem;color:var(--gold,#c9a961);letter-spacing:.02em}
+.lib-open-arr{font-size:2rem;color:var(--gold,#c9a961);transition:transform .4s var(--ease)}
+.lib-open:hover .lib-open-arr{transform:translateX(6px)}
+html[dir="rtl"] .lib-open-arr{transform:scaleX(-1)}
+html[dir="rtl"] .lib-open:hover .lib-open-arr{transform:scaleX(-1) translateX(6px)}
+@media (max-width:700px){.lib-open{grid-template-columns:1fr auto}.lib-mosaic{grid-column:1/-1;grid-template-columns:repeat(3,1fr);grid-auto-rows:auto}.lib-mosaic img{aspect-ratio:1/1}}
+.libx{position:fixed;inset:0;z-index:250;background:#060b18;display:none;flex-direction:column}
+.libx.open{display:flex}
+.libx-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,48px);border-bottom:1px solid rgba(201,169,97,.25);background:rgba(6,11,24,.96)}
+.libx-head h2{margin:0;font-size:clamp(1.3rem,1rem + 1.2vw,2rem)}
+.libx-head span{display:block;margin-top:4px;font-size:.85rem;color:var(--gold,#c9a961)}
+.libx-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+.libx-x:hover,.libx-x:focus-visible{border-color:var(--gold);color:var(--gold)}
+.libx-body{flex:1;overflow-y:auto;padding:clamp(16px,3vw,36px) clamp(16px,4vw,48px) 48px;overscroll-behavior:contain}
+.libx .lib-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));grid-auto-rows:auto}
+.libx .lib-item{aspect-ratio:1/1}
+.libx .lib-item figcaption{padding:34px 12px 10px;gap:2px}
+.libx .lib-item figcaption b{font-size:.92rem;line-height:1.25}
+.libx .lib-n{font-size:.72rem;color:var(--gold,#c9a961);letter-spacing:.08em}
+@media (max-width:700px){.libx .lib-grid{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.libx .lib-item figcaption b{font-size:.8rem}}

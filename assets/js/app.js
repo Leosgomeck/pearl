@@ -48,14 +48,21 @@ function renderV3(){
 let libF="all", lbIdx=0, lbList=[];
 function renderV11(){
   const T=I18N[lang], it=T["lib.items"];
-  $("#libFilter").innerHTML=["all","f","l","e"].filter(k=>k==="all"||it.some(x=>x.k===k)).map(k=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===libF}">${esc(T["lib."+k])}</button>`).join("");
-  $$("#libFilter button").forEach(b=>b.onclick=()=>{libF=b.dataset.k;renderV11();});
-  lbList=it.map((x,i)=>i).filter(i=>libF==="all"||it[i].k===libF);
-  $("#libGrid").innerHTML=lbList.map((i,j)=>{const x=it[i],n=String(i+1).padStart(2,"0");return `<figure class="lib-item${x.h>x.w?" tall":""}" data-j="${j}" tabindex="0" role="button" aria-label="${esc(x.t)}"><img src="img/library/pearl-${n}-th.jpg?v=3" alt="${esc(x.t)}" loading="lazy" width="${x.w}" height="${x.h}"><figcaption><span class="lib-k">${esc(T["lib."+x.k])}</span><b>${esc(x.t)}</b></figcaption></figure>`}).join("");
+  lbList=it.map((x,i)=>i);
+  const n3=i=>String(i+1).padStart(3,"0");
+  $("#libOpen").innerHTML=`<span class="lib-mosaic" aria-hidden="true">${[0,1,12,26,50,52].filter(i=>i<it.length).map(i=>`<img src="img/lib/lib-${n3(i)}-th.jpg" alt="" loading="lazy" width="480" height="480">`).join("")}</span><span class="lib-open-txt"><b>${esc(T["lib.open"])}</b><small>${esc(T["lib.count"])} · ${esc(T["lib.hint"])}</small></span><span class="lib-open-arr" aria-hidden="true">&rarr;</span>`;
+  $("#libxTitle").innerHTML=T["lib.title"]; $("#libxCount").textContent=T["lib.count"];
+  $("#libx .libx-x").setAttribute("aria-label",T["lib.close"]);
+  $("#libGrid").innerHTML=lbList.map((i,j)=>{const x=it[i];return `<figure class="lib-item" data-j="${j}" tabindex="0" role="button" aria-label="${esc(x.t)}"><img src="img/lib/lib-${n3(i)}-th.jpg" alt="${esc(x.t)}" loading="lazy" width="480" height="480"><figcaption><span class="lib-n">${n3(i)}</span><b>${esc(x.t)}</b></figcaption></figure>`}).join("");
   $$(".lib-item").forEach(el=>{const o=()=>openLb(+el.dataset.j); el.onclick=o; el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();o();}};});
   const lb=$("#lb"); lb.querySelector(".lb-x").setAttribute("aria-label",T["lib.close"]); lb.querySelector(".lb-prev").setAttribute("aria-label",T["lib.prev"]); lb.querySelector(".lb-next").setAttribute("aria-label",T["lib.next"]);
   if(lb.classList.contains("open")) paintLb();
 }
+let libxOpener=null;
+function openLibx(){libxOpener=document.activeElement; const d=$("#libx"); d.classList.add("open"); d.setAttribute("aria-hidden","false"); document.documentElement.style.overflow="hidden"; d.querySelector(".libx-x").focus();}
+function closeLibx(){const d=$("#libx"); d.classList.remove("open"); d.setAttribute("aria-hidden","true"); document.documentElement.style.overflow=""; if(libxOpener&&libxOpener.focus) libxOpener.focus();}
+document.addEventListener("click",e=>{if(e.target.closest("#libOpen")) openLibx(); else if(e.target.closest(".libx-x")) closeLibx();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#libx").classList.contains("open")&&!$("#lb").classList.contains("open")) closeLibx();});
 let lbMode="lib";
 /* tip images carry a ?v= query so browsers fetch a fresh copy after an image is replaced; bump TIP_VER (content.js) when a tip image changes */
 const tipSrc=n=>`img/tips/tip-${n}.jpg?v=${TIP_VER[n]||2}`;
@@ -63,8 +70,8 @@ function lbItem(){
   const T=I18N[lang];
   if(lbMode==="tips"){const it=T["tips.items"], x=it[lbIdx], n=String(lbIdx+1).padStart(2,"0");
     return {src:tipSrc(n), t:x.t, p:`${T["tips.tip"]} ${n} · ${x.c} · ${x.by.map(b=>b[0]).join(" & ")}`, c:T["tips.credit"], name:`pearl-tip-${n}.jpg`, len:it.length};}
-  const i=lbList[lbIdx], x=T["lib.items"][i], n=String(i+1).padStart(2,"0");
-  return {src:`img/library/pearl-${n}.jpg?v=3`, t:x.t, p:x.p, c:T["lib.credit"]+` · ${x.w}×${x.h}px`, name:`pearl-${n}.jpg`, len:lbList.length};
+  const i=lbList[lbIdx], x=T["lib.items"][i], n=String(i+1).padStart(3,"0");
+  return {src:`img/lib/lib-${n}.jpg`, t:x.t, p:`${T["lib.ph"]} ${n}`, c:T["lib.credit"]+` · ${x.w}×${x.h}px`, name:`pearl-library-${n}.jpg`, len:lbList.length};
 }
 function paintLb(){
   const T=I18N[lang], x=lbItem(), lb=$("#lb");
@@ -75,7 +82,7 @@ function paintLb(){
 }
 let lbOpener=null;
 function openLb(j,mode){lbOpener=document.activeElement; lbMode=mode||"lib"; lbIdx=j; paintLb(); const lb=$("#lb"); lb.classList.add("open"); lb.setAttribute("aria-hidden","false"); document.documentElement.style.overflow="hidden"; lb.querySelector(".lb-x").focus();}
-function closeLb(){const lb=$("#lb"); lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); document.documentElement.style.overflow=""; if(lbOpener&&lbOpener.focus) lbOpener.focus();}
+function closeLb(){const lb=$("#lb"); lb.classList.remove("open"); lb.setAttribute("aria-hidden","true"); document.documentElement.style.overflow=$("#libx").classList.contains("open")?"hidden":""; if(lbOpener&&lbOpener.focus) lbOpener.focus();}
 function stepLb(d){const L=lbItem().len; lbIdx=(lbIdx+d+L)%L; paintLb();}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-lb]"); if(b){const a=b.dataset.lb; if(a==="close")closeLb(); else stepLb(a==="next"?1:-1);} else if(e.target.id==="lb") closeLb();});
 document.addEventListener("keydown",e=>{if(!$("#lb").classList.contains("open"))return; if(e.key==="Escape")closeLb(); else if(e.key==="ArrowRight")stepLb(document.documentElement.dir==="rtl"?-1:1); else if(e.key==="ArrowLeft")stepLb(document.documentElement.dir==="rtl"?1:-1);});

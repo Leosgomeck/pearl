@@ -26,7 +26,7 @@
 <link rel="alternate" hreflang="hi" href="https://leosgomeck.github.io/pearl/?lang=hi">
 <link rel="alternate" hreflang="x-default" href="https://leosgomeck.github.io/pearl/">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/pearl.css?v=20261216d">
+<link rel="stylesheet" href="assets/css/pearl.css?v=20261216e">
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -316,8 +316,7 @@
       <h2 data-i18n-html="lib.title"></h2>
       <p data-i18n="lib.p"></p>
     </div>
-    <div class="lib-filter" id="libFilter" role="tablist"></div>
-    <div class="lib-grid" id="libGrid"></div>
+    <button type="button" class="lib-open" id="libOpen" aria-haspopup="dialog" aria-controls="libx"></button>
   </div>
 </section>
 
@@ -331,6 +330,11 @@
     <div class="ts-cards" id="tsCards"></div>
   </div>
 </section>
+
+<div class="libx" id="libx" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="libxTitle">
+  <div class="libx-head"><div><h2 id="libxTitle"></h2><span id="libxCount"></span></div><button class="libx-x" type="button">&times;</button></div>
+  <div class="libx-body"><div class="lib-grid" id="libGrid"></div></div>
+</div>
 
 <div class="lb" id="lb" aria-hidden="true" role="dialog" aria-modal="true">
   <button class="lb-x" type="button" data-lb="close">&times;</button>
@@ -397,22 +401,23 @@
   </div>
 </footer>
 
-<script src="assets/js/content.js?v=20261216d"></script>
-<script src="assets/js/content-hi.js?v=20261216d"></script>
-<script src="assets/js/content-v21.js?v=20261216d"></script>
-<script src="assets/js/content-v22.js?v=20261216d"></script>
-<script src="assets/js/content-v23.js?v=20261216d"></script>
-<script src="assets/js/content-v24.js?v=20261216d"></script>
-<script src="assets/js/content-v25.js?v=20261216d"></script>
-<script src="assets/js/content-v26.js?v=20261216d"></script>
-<script src="assets/js/content-v27.js?v=20261216d"></script>
-<script src="assets/js/content-v28.js?v=20261216d"></script>
-<script src="assets/js/content-v29.js?v=20261216d"></script>
-<script src="assets/js/content-v30.js?v=20261216d"></script>
-<script src="assets/js/content-v31.js?v=20261216d"></script>
-<script src="assets/js/content-v32.js?v=20261216d"></script>
-<script src="assets/js/content-v33.js?v=20261216d"></script>
-<script src="assets/js/app.js?v=20261216d"></script>
+<script src="assets/js/content.js?v=20261216e"></script>
+<script src="assets/js/content-hi.js?v=20261216e"></script>
+<script src="assets/js/content-v21.js?v=20261216e"></script>
+<script src="assets/js/content-v22.js?v=20261216e"></script>
+<script src="assets/js/content-v23.js?v=20261216e"></script>
+<script src="assets/js/content-v24.js?v=20261216e"></script>
+<script src="assets/js/content-v25.js?v=20261216e"></script>
+<script src="assets/js/content-v26.js?v=20261216e"></script>
+<script src="assets/js/content-v27.js?v=20261216e"></script>
+<script src="assets/js/content-v28.js?v=20261216e"></script>
+<script src="assets/js/content-v29.js?v=20261216e"></script>
+<script src="assets/js/content-v30.js?v=20261216e"></script>
+<script src="assets/js/content-v31.js?v=20261216e"></script>
+<script src="assets/js/content-v32.js?v=20261216e"></script>
+<script src="assets/js/content-v33.js?v=20261216e"></script>
+<script src="assets/js/content-v35.js?v=20261216e"></script>
+<script src="assets/js/app.js?v=20261216e"></script>
 
 </body>
 </html>
