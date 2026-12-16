@@ -1,6 +1,6 @@
 /* v32 (2026-12-16): Testimonials from the client doc "Testimonials.docx": 3 quotes (verbatim English in every language) + 9 training photos (img/testimonials/p1..p9). */
 // v34: photos per testimonial (index = img/testimonials/pN)
-const TS_PH=[[1,2,8],[4,5,9],[3,6,7]];
+const TS_PH=[[6,2,8],[4,5,9],[3,1,7]];
 const V32_TS=[
  {who:"Dr. Rayan Alkhudair", nat:"sa", work:"sa", q:["During an intensive four-day clinical training program under the guidance and mentorship of Dr. Marcio and Dr. Maria Luiza, I had the opportunity to deepen my practical knowledge and understanding of several key aspects of equine reproduction.","This valuable experience strengthened my practical skills, expanded my clinical perspective, and enhanced my confidence in managing equine reproductive cases in the field.","I am sincerely grateful to Dr. Marcio and Dr. Maria Luiza for sharing their knowledge, experience, and professional guidance throughout these four days. I truly appreciate this opportunity and look forward to further learning experiences and future collaborations."]},
  {who:"Dr. Ahmed Hussien", nat:"eg", work:"qa", q:["I’d like to send my thanks and regards to both Dr Marcio Nunes and Dr Maria Luiza for their precious training, one of the best in my career from all aspects regarding data, way of learning and even in their way which is fully humbly.","Really, I’m so grateful for them!"]},

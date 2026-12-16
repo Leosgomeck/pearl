@@ -51,4 +51,4 @@ Push to `main`; GitHub Pages redeploys in 1–2 minutes.
 | v31 | content-v31.js | Munhoz title per language: Dr. (EN/AR/HI), Dra. (ES) (2026-12-10) |
 | v32 | content-v32.js | Testimonials: 3 client quotes (verbatim English) + 9 training photos img/testimonials/p1..p9 (2026-12-16) |
 | v33 | content-v33.js | Arabic review fixes: singular address, names in Arabic script, Albaydaa/OPU unified, minute plurals, tips 10–11 (2026-12-16) |
-| v34 | content-v32.js TS_PH, app.js, pearl.css v34 | Testimonials: each quote card has its own box of 3 photos (Rayan 1,2,8 · Ahmed 4,5,9 · Taha 3,6,7) (2026-12-16) |
+| v34 | content-v32.js TS_PH, app.js, pearl.css v34 | Testimonials: each quote card has its own box of 3 photos (Rayan 6,2,8 · Ahmed 4,5,9 · Taha 3,1,7) (2026-12-16) |
