@@ -157,6 +157,21 @@ function renderV21(){
   $("#pubList").innerHTML=ys.map(y=>`<li class="pub-yr"><h3 class="pub-yh">${esc(y)}</h3><ol>${PUBS.filter(x=>x.y===y).map(x=>{const u=x.url||(x.doi?`https://doi.org/${x.doi}`:""); const cite=x.r?(()=>{const k=x.r.lastIndexOf(u); return k<0?esc(x.r):`${esc(x.r.slice(0,k))}<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>${esc(x.r.slice(k+u.length))}`;})():`<i>${esc(x.j)}</i> ${esc(x.v)}, ${esc(x.y)}.${u?` <a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`:""}`;
     return `<li class="pub"><div class="pub-b"><h3>${esc(x.t)}</h3>${x.a?`<p class="pub-a">${esc(x.a)}</p>`:""}<p class="pub-c">${cite}</p>${u?`<div class="pub-act"><a class="pub-btn gold" href="${esc(u)}" target="_blank" rel="noopener">${esc(T["pb.doi"])} ↗</a></div>`:""}</div></li>`}).join("")}</ol></li>`).join("");
 }
+/* v38: search metadata per language, complete link texts, photo descriptions, and the full tip/abstract texts in the page (hidden; the reader dialog shows them) */
+function renderV38(){
+  const T=I18N[lang];
+  if(T["seo.title"]) document.title=T["seo.title"];
+  const ds=$('meta[name="description"]'); if(ds&&T["seo.desc"]) ds.content=T["seo.desc"];
+  const cn=$('link[rel="canonical"]'), alt=$(`link[hreflang="${lang}"]`); if(cn&&alt) cn.href=alt.href;
+  const more=(el,t)=>{if(el&&t) el.insertAdjacentHTML("beforeend",`<span class="vh"> · ${esc(t)}</span>`);};
+  $$(".member").forEach((el,i)=>more(el.querySelector(".li-link"),T.team[i]&&T.team[i].n));
+  $$("#pubList .pub").forEach(el=>more(el.querySelector(".pub-btn"),el.querySelector("h3").textContent));
+  $$(".lec").forEach((el,i)=>{const a=el.querySelector(".go"), l=T.lecs[i]; if(!a||!l) return; a.removeAttribute("aria-label"); a.insertAdjacentHTML("beforeend",`<span class="vh">${esc(T["lec.yt"])}: ${esc(l.t)}</span>`);});
+  $$(".ts-ph").forEach(b=>{b.querySelector("img").alt=b.dataset.cap;});
+  const m0=rdMode, i0=rdIdx;
+  [["tips","#tipList .tip"],["posters","#posters .poster"]].forEach(([m,sel])=>$$(sel).forEach((el,i)=>{rdMode=m; rdIdx=i; el.insertAdjacentHTML("beforeend",`<div class="rd-src" hidden>${rdData().html}</div>`);}));
+  rdMode=m0; rdIdx=i0;
+}
 let lang="en", tabIdx=0, filter="all", interestPref="";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -168,7 +183,7 @@ function render(){
   document.documentElement.setAttribute("translate","no");
   $$("[data-i18n]").forEach(el=>{const v=T[el.dataset.i18n]; if(v!=null) el.textContent=v;});
   $$("[data-i18n-html]").forEach(el=>{const v=T[el.dataset.i18nHtml]; if(v!=null) el.innerHTML=v;});
-  $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $$(".lang a").forEach(b=>b.dataset.lang===lang?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
 
   const mq=T.marquee.map(m=>`<span>${esc(m)}</span>`).join("");
   $("#marquee").innerHTML=mq+mq;
@@ -222,6 +237,7 @@ function render(){
   renderV13();
   renderV19();
   renderV21();
+  renderV38();
   buildSelects();
   bindInterestLinks();
   if($("#form .done")) showDone();
@@ -280,10 +296,14 @@ $("#f-area").addEventListener("input",e=>e.target.value=e.target.value.replace(/
 $("#f-phone").addEventListener("input",e=>e.target.value=e.target.value.replace(/[^\d\s-]/g,""));
 
 /* language */
-$$(".lang button").forEach(b=>b.addEventListener("click",()=>{
+/* each language has its own page (./, es.html, ar.html, hi.html); a plain click switches in place and updates the address */
+$$(".lang a").forEach(b=>b.addEventListener("click",ev=>{
+  try{localStorage.setItem("pearl-lang",b.dataset.lang);}catch(e){}
+  if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey) return;
+  ev.preventDefault();
   if(b.dataset.lang===lang) return;
   document.body.classList.add("switching");
-  setTimeout(()=>{lang=b.dataset.lang; try{localStorage.setItem("pearl-lang",lang);}catch(e){} try{const u=new URL(location.href); if(u.searchParams.has("lang")){u.searchParams.set("lang",lang); history.replaceState(null,"",u);}}catch(e){} render(); document.body.classList.remove("switching");},300);
+  setTimeout(()=>{lang=b.dataset.lang; try{history.replaceState(null,"",b.getAttribute("href")+location.search+location.hash);}catch(e){} render(); document.body.classList.remove("switching");},300);
 }));
 
 /* nav */
@@ -397,7 +417,8 @@ function setupWipes(){
   $("#lbStage").addEventListener("click",e=>{ if(e.target.id==="lbStage") close(); });
   addEventListener("keydown",e=>{ if(e.key==="Escape"&&!lb.hidden) close(); });
 })();
-try{ const s=localStorage.getItem("pearl-lang"); if(s&&I18N[s]) lang=s; }catch(e){}
+lang=I18N[document.documentElement.lang]?document.documentElement.lang:"en";
+if(lang==="en") try{ const s=localStorage.getItem("pearl-lang"); if(s&&I18N[s]) lang=s; }catch(e){}
 try{ const q=new URLSearchParams(location.search).get("lang"); if(q&&I18N[q]) lang=q; }catch(e){}
 render();
 setupReveal();
