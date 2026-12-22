@@ -72,8 +72,8 @@ html[dir="rtl"] .progress{transform-origin:100% 50%}
 .menu a:hover,.menu a.active{color:var(--text)}
 .menu a.active::after,.menu a:hover::after{transform:scaleX(1)}
 .lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;flex-shrink:0}
-.lang button{background:none;border:0;cursor:pointer;padding:5px 11px;border-radius:99px;font-size:.76rem;letter-spacing:.08em;color:var(--mist);transition:background .3s,color .3s}
-.lang button[aria-pressed="true"]{background:var(--gold);color:var(--ink);font-weight:700}
+.lang a{background:none;border:0;cursor:pointer;text-decoration:none;display:grid;place-items:center;min-height:30px;line-height:normal;padding:5px 11px;border-radius:99px;font-size:.76rem;letter-spacing:.08em;color:var(--mist);transition:background .3s,color .3s}
+.lang a[aria-current]{background:var(--gold);color:var(--ink);font-weight:700}
 .burger{display:none;background:none;border:1px solid var(--line);width:44px;height:44px;border-radius:50%;cursor:pointer;position:relative}
 .burger span{position:absolute;inset-inline:13px;height:1px;background:var(--text);transition:transform .35s var(--ease),opacity .3s}
 .burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:27px}
@@ -460,7 +460,7 @@ html[lang="ar"] .poster .ev{letter-spacing:0;font-size:.85rem}
 @media (max-width:600px){
   .brand-word{font-size:1.3rem;letter-spacing:.2em}
   .brand-mark{width:30px;height:30px}
-  .lang button{padding:5px 8px}
+  .lang a{padding:5px 8px}
   .stats-grid{grid-template-columns:1fr 1fr}
   .stat:nth-child(n){border-inline-start:0;border-top:1px solid var(--line)}
   .stat:nth-child(even){border-inline-start:1px solid var(--line)}
@@ -678,7 +678,7 @@ html[lang="hi"]{
   --f-display:"Cormorant Garamond","Noto Serif Devanagari",Georgia,serif;
   --f-body:"Manrope","Noto Sans Devanagari","Segoe UI",system-ui,sans-serif;
 }
-.lang button[data-lang="hi"]{font-family:"Noto Sans Devanagari","Manrope",sans-serif;letter-spacing:0}
+.lang a[data-lang="hi"]{font-family:"Noto Sans Devanagari","Manrope",sans-serif;letter-spacing:0}
 html[lang="hi"] body *{letter-spacing:0!important}
 html[lang="hi"] em,html[lang="hi"] i,html[lang="hi"] blockquote p,html[lang="hi"] .marquee-track{font-style:normal!important}
 html[lang="hi"] h1,html[lang="hi"] h2,html[lang="hi"] h3,html[lang="hi"] h4{line-height:1.35}
@@ -746,7 +746,7 @@ html[dir="rtl"] .rd-key{border-radius:10px 0 0 10px;background:linear-gradient(2
 .pub-a{margin:0;font-size:.9rem;color:var(--mist)}
 @media (max-width:640px){.pub-yr{grid-template-columns:1fr;gap:10px}.pub-yh{position:static;font-size:1.8rem}}
 /* v21: four language buttons + longer labels: tighten the desktop menu before it collapses at 1240px */
-@media (min-width:1241px){.nav-in{gap:14px}.menu{gap:clamp(8px,.9vw,16px)}.menu a{font-size:.8rem;letter-spacing:.01em}.lang button{padding:5px 9px}}
+@media (min-width:1241px){.nav-in{gap:14px}.menu{gap:clamp(8px,.9vw,16px)}.menu a{font-size:.8rem;letter-spacing:.01em}.lang a{padding:5px 9px}}
 /* v28: 9-photo team gallery (3 x 3, portrait tiles) */
 .gallery:has(figure.g9){grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(260px,30vw,440px)}
 .gallery figure.g9 img{object-position:50% 30%}
@@ -831,3 +831,6 @@ h1,h2,h3,h4,p,li,dd,dt,figcaption,blockquote,.poster *{overflow-wrap:break-word}
 .log figure{background:none;display:flex;justify-content:center}
 .log img{width:auto;max-width:100%;max-height:min(600px,80vh);border-radius:22px}
 @media (min-width:641px){.mentor-grid{grid-template-columns:repeat(auto-fit,minmax(220px,280px));justify-content:center}#colGrid .mentor{max-width:none}}
+
+/* v38: text for search engines and screen readers that completes short link labels */
+.vh{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
